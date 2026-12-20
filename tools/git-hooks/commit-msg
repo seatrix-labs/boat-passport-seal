@@ -1,0 +1,9 @@
+#!/bin/sh
+# Rejects commit messages that mention AI tools or carry an AI credit line.
+# Installed into .git/hooks by tools/claude/setup-mac.sh on each Mac.
+msg=$(grep -v '^#' "$1")
+if printf '%s\n' "$msg" | grep -Eiq '\b(claude|anthropic|chatgpt|copilot|llm)\b|co-authored-by|generated with' \
+   || printf '%s\n' "$msg" | grep -Eq '\bAI\b'; then
+  echo "commit-msg: message mentions AI, Claude or a credit line. Reword it." >&2
+  exit 1
+fi
